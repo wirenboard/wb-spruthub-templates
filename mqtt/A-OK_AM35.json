@@ -1,0 +1,208 @@
+{
+  "manufacturer": "A-OK",
+  "model": "AM-35",
+  "modelIds": [
+    "/devices/(aok-am35_[0-9a-zA-Z]+)/controls/(Position)/meta"
+  ],
+  "name": "Штора",
+  "catalogId": 5281,
+  "services": [
+    {
+      "name": "Штора",
+      "type": "WindowCovering",
+      "logics": [
+        {
+          "type": "TiltAngleBySteps"
+        }
+      ],
+      "characteristics": [
+        {
+          "type": "CurrentPosition",
+          "link": [
+            {
+              "type": "Integer",
+              "topicGet": "/devices/(1)/controls/(2)",
+              "inFunc": "(value >= 95) ? 100 : (value <= 5) ? 0 : value"
+            }
+          ]
+        },
+        {
+          "type": "TargetPosition",
+          "link": [
+            {
+              "type": "Integer",
+              "topicGet": "/devices/(1)/controls/(2)",
+              "topicSet": "/devices/(1)/controls/(2)/on",
+              "inFunc": "(value >= 95) ? 100 : (value <= 5) ? 0 : value"
+            }
+          ]
+        },
+        {
+          "type": "PositionState",
+          "link": [
+            {
+              "type": "Integer",
+              "topicGet": "/devices/(1)/controls/Running",
+              "map": {
+                "STOPPED": "0",
+                "INCREASING": "1"
+              }
+            }
+          ]
+        },
+        {
+          "type": "C_TargetPositionState",
+          "link": [
+            {
+              "type": "Integer",
+              "topicGet": "/devices/(1)/controls/Close",
+              "topicSet": "/devices/(1)/controls/Close/on",
+              "outMap": {
+                "CLOSE": "1"
+              }
+            },
+            {
+              "type": "Integer",
+              "topicGet": "/devices/(1)/controls/Open",
+              "topicSet": "/devices/(1)/controls/Open/on",
+              "outMap": {
+                "OPEN": "1"
+              }
+            },
+            {
+              "type": "Integer",
+              "topicGet": "/devices/(1)/controls/Stop",
+              "topicSet": "/devices/(1)/controls/Stop/on",
+              "outMap": {
+                "STOP": "1"
+              }
+            }
+          ]
+        },
+        {
+          "type": "CurrentHorizontalTiltAngle",
+          "option": true,
+          "minValue": 0,
+          "maxValue": 90
+        },
+        {
+          "type": "TargetHorizontalTiltAngle",
+          "option": true,
+          "minValue": 0,
+          "maxValue": 90
+        }
+      ]
+    },
+    {
+      "name": "Шаг вверх",
+      "type": "Switch",
+      "option": true,
+      "characteristics": [
+        {
+          "type": "On",
+          "link": [
+            {
+              "type": "Integer",
+              "topicGet": "/devices/(1)/controls/Dot move up",
+              "topicSet": "/devices/(1)/controls/Dot move up/on",
+              "map": {
+                "true": "1"
+              }
+            }
+          ],
+          "data": {
+            "SwitchOffTime": 0.1
+          }
+        }
+      ]
+    },
+    {
+      "name": "Шаг вниз",
+      "type": "Switch",
+      "option": true,
+      "characteristics": [
+        {
+          "type": "On",
+          "link": [
+            {
+              "type": "Integer",
+              "topicGet": "/devices/(1)/controls/Dot move down",
+              "topicSet": "/devices/(1)/controls/Dot move down/on",
+              "map": {
+                "true": "1"
+              }
+            }
+          ],
+          "data": {
+            "SwitchOffTime": 0.1
+          }
+        }
+      ]
+    }
+  ],
+  "options": [
+    {
+      "link": [
+        {
+          "type": "Integer",
+          "topicGet": "/devices/(1)/controls/Dot move up",
+          "topicSet": "/devices/(1)/controls/Dot move up/on"
+        }
+      ],
+      "type": "Boolean",
+      "name": "Поднять (шаг)",
+      "value": true,
+      "inputType": "BUTTON"
+    },
+    {
+      "link": [
+        {
+          "type": "Integer",
+          "topicGet": "/devices/(1)/controls/Dot move down",
+          "topicSet": "/devices/(1)/controls/Dot move down/on"
+        }
+      ],
+      "type": "Boolean",
+      "name": "Опустить (шаг)",
+      "value": true,
+      "inputType": "BUTTON"
+    },
+    {
+      "link": [
+        {
+          "type": "Integer",
+          "topicGet": "/devices/(1)/controls/Learn",
+          "topicSet": "/devices/(1)/controls/Learn/on"
+        }
+      ],
+      "type": "Boolean",
+      "name": "Обучить",
+      "value": true,
+      "inputType": "BUTTON"
+    },
+    {
+      "link": [
+        {
+          "type": "Integer",
+          "topicGet": "/devices/(1)/controls/Delete",
+          "topicSet": "/devices/(1)/controls/Delete/on"
+        }
+      ],
+      "type": "Boolean",
+      "name": "Удалить",
+      "value": true,
+      "inputType": "BUTTON"
+    },
+    {
+      "link": [
+        {
+          "type": "Double",
+          "topicGet": "/devices/(1)/controls/Running"
+        }
+      ],
+      "type": "Boolean",
+      "name": "В движении",
+      "inputType": "STATUS"
+    }
+  ]
+}
