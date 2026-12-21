@@ -1,0 +1,70 @@
+{
+  "manufacturer": "A-OK",
+  "model": "AM93-1.2/80-EM-P",
+  "modelIds": [
+    "/devices/(aok-am93_0x[0-9A-Fa-f]{6})/controls/(open_percent)/meta"
+  ],
+  "services": [
+    {
+      "type": "WindowCovering",
+      "characteristics": [
+        {
+          "type": "CurrentPosition",
+          "link": [
+            {
+              "type": "Integer",
+              "topicGet": "/devices/(1)/controls/(2)"
+            }
+          ]
+        },
+        {
+          "type": "TargetPosition",
+          "link": [
+            {
+              "type": "Integer",
+              "topicGet": "/devices/(1)/controls/(2)",
+              "topicSet": "/devices/(1)/controls/set_open_percent/on",
+              "retain": false
+            }
+          ]
+        },
+        {
+          "type": "PositionState",
+          "option": true
+        },
+        {
+          "type": "C_TargetPositionState",
+          "link": [
+            {
+              "type": "Integer",
+              "topicGet": "/devices/(1)/controls/close",
+              "topicSet": "/devices/(1)/controls/close/on",
+              "outMap": {
+                "CLOSE": "1"
+              },
+              "retain": false
+            },
+            {
+              "type": "Integer",
+              "topicGet": "/devices/(1)/controls/open",
+              "topicSet": "/devices/(1)/controls/open/on",
+              "outMap": {
+                "OPEN": "1"
+              },
+              "retain": false
+            },
+            {
+              "type": "Integer",
+              "topicGet": "/devices/(1)/controls/stop",
+              "topicSet": "/devices/(1)/controls/stop/on",
+              "outMap": {
+                "STOP": "1"
+              },
+              "retain": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
